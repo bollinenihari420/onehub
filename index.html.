@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OneHub</title>
+<style>
+body{font-family:Arial;margin:0;background:#f4f2ff;color:#222}
+header{background:#5426c9;color:white;padding:25px}
+h1{margin:0}
+nav{display:flex;justify-content:space-around;background:white;padding:15px}
+button{background:#5426c9;color:white;border:0;padding:12px;border-radius:8px;margin:5px}
+main{padding:16px}
+.card{background:white;padding:18px;margin:12px 0;border-radius:14px;box-shadow:0 2px 8px #ddd}
+.price{color:#5426c9;font-weight:bold}
+</style>
+</head>
+<body>
+<header>
+<h1>OneHub ✨</h1>
+<p>Food • Events • Delivery</p>
+<p>Everything you need in one place!</p>
+</header>
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('food')">Food</button>
+<button onclick="show('events')">Events</button>
+<button onclick="show('delivery')">Delivery</button>
+</nav>
+<main id="app"></main>
+<script>
+let cart=[];
+function show(p){
+let a=document.getElementById('app');
+if(p==='home')a.innerHTML=`
+<h2>Welcome to OneHub!</h2>
+<div class="card"><h3>🍔 Food Ordering</h3><p>Order delicious food.</p><button onclick="show('food')">Explore Food</button></div>
+<div class="card"><h3>🎉 Events</h3><p>Stage, DJ, LED and decoration services.</p><button onclick="show('events')">Explore Events</button></div>
+<div class="card"><h3>🛵 Delivery Partners</h3><p>Earn with OneHub.</p><button onclick="show('delivery')">Join Now</button></div>
+<div class="card"><button onclick="show('cart')">🛒 My Cart (${cart.length})</button></div>`;
+if(p==='food')a.innerHTML=`
+<h2>Food Menu</h2>
+<div class="card"><h3>Veg Meals</h3><p class="price">₹100</p><button onclick="add('Veg Meals',100)">Add to Cart</button></div>
+<div class="card"><h3>Chicken Biryani</h3><p class="price">₹180</p><button onclick="add('Chicken Biryani',180)">Add to Cart</button></div>
+<div class="card"><h3>Pizza</h3><p class="price">₹150</p><button onclick="add('Pizza',150)">Add to Cart</button></div>
+<button onclick="show('cart')">View Cart</button>`;
+if(p==='events')a.innerHTML=`
+<h2>Event Services</h2>
+<div class="card">Stage Setup</div>
+<div class="card">DJ & Sound</div>
+<div class="card">LED Screens</div>
+<div class="card">Wedding Events</div>`;
+if(p==='delivery')a.innerHTML=`
+<h2>Delivery Partner</h2>
+<div class="card"><h3>Earn with OneHub</h3>
+<p>✔ Per-order incentives</p>
+<p>✔ Daily earning opportunities</p>
+<p>✔ Weekly bonuses</p>
+<p>✔ Peak-hour incentives</p>
+<p>✔ Referral rewards</p>
+<p>Registration demo only. No real payments yet.</p>
+<button onclick="alert('Registration coming soon!')">Register Now</button></div>`;
+if(p==='cart'){
+let total=cart.reduce((s,x)=>s+x.price,0);
+a.innerHTML=`<h2>🛒 My Cart</h2>`+
+(cart.map(x=>`<div class="card">${x.name} - ₹${x.price}</div>`).join('')||'Cart is empty')+
+`<h3>Total: ₹${total}</h3>`;
+}
+}
+function add(name,price){cart.push({name,price});alert('Added to cart!');show('food')}
+show('home');
+</script>
+</body>
+</html>
